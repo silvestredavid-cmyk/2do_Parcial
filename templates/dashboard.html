@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Bienvenido, {{ session.username }}</h2>
+<form method='POST' action='/add' class='mb-3'>
+  <input class='form-control mb-2' name='title' placeholder='Título' required>
+  <textarea class='form-control mb-2' name='description' placeholder='Descripción'></textarea>
+  <button class='btn btn-success'>Agregar Tarea</button>
+</form>
+<table class='table table-bordered'>
+  <thead><tr><th>Título</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for task in tasks %}
+    <tr>
+      <td>{{ task.title }}</td>
+      <td>{{ task.description }}</td>
+      <td>{{ '✔️' if task.completed else 'Pendiente' }}</td>
+      <td>
+        {% if not task.completed %}
+        <a href='/complete/{{ task.id }}' class='btn btn-sm btn-primary'>Marcar completa</a>
+        {% endif %}
+        <a href='/delete/{{ task.id }}' class='btn btn-sm btn-danger'>Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
